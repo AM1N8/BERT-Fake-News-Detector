@@ -1,0 +1,43 @@
+\documentclass[conference]{IEEEtran}
+\usepackage{cite}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{algorithmic}
+\usepackage{graphicx}
+\usepackage{textcomp}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\usepackage{booktabs}
+\usepackage{multirow}
+
+\begin{document}
+
+\title{Transformer-Based Fake News Detection: A Comprehensive Study Using BERT and DistilBERT}
+
+\author{\IEEEauthorblockN{Mohamed Amine Darraj, Abderrahman Es-safi, Adam Khald, Hajji Mohamed}
+\IEEEauthorblockA{\textit{Department of IADT} \\
+\textit{ENSAM Meknes}\\
+Meknes, Morocco \\
+\url{https://github.com/AM1N8/BERT-Fake-News-Detector}}}
+
+\maketitle
+
+\begin{abstract}
+The proliferation of fake news on social media platforms poses a significant threat to public discourse and democratic processes. This paper presents a comprehensive study on fake news detection using transformer-based models, specifically BERT and DistilBERT. We evaluate our approach on two benchmark datasets: LIAR and FakeNewsNet, achieving state-of-the-art performance with an F1-score exceeding 0.85. Our system incorporates advanced preprocessing techniques, fine-tuned transformer architectures, and interpretability methods including attention visualization and LIME-based explanations. The complete implementation, including training code, evaluation metrics, and visualization tools, is made publicly available at \url{https://github.com/AM1N8/BERT-Fake-News-Detector} to facilitate reproducibility and future research.
+\end{abstract}
+
+\begin{IEEEkeywords}
+fake news detection, BERT, DistilBERT, transformers, natural language processing, deep learning, misinformation
+\end{IEEEkeywords}
+
+\input{sections/introduction}
+\input{sections/related_work}
+\input{sections/methodology}
+\input{sections/experiments}
+\input{sections/results}
+\input{sections/discussion}
+\input{sections/conclusion}
+
+\bibliographystyle{IEEEtran}
+\bibliography{references}
+
+\end{document}

@@ -1,0 +1,36 @@
+\section{Related Work}
+
+\subsection{Traditional Fake News Detection}
+
+Early approaches to fake news detection relied on hand-crafted features and traditional machine learning algorithms. Pérez-Rosas et al. \cite{perez2018automatic} used linguistic features combined with SVM classifiers. Rashkin et al. \cite{rashkin2017truth} analyzed linguistic cues in deceptive text using LSTM networks. While these methods showed promise, they were limited by their dependence on manual feature engineering and inability to capture complex semantic relationships.
+
+\subsection{Deep Learning Approaches}
+
+The advent of deep learning brought significant improvements. Wang \cite{wang2017liar} introduced the LIAR dataset and baseline models using CNNs and LSTMs. Shu et al. \cite{shu2017fake} proposed FakeNewsNet and explored multi-modal approaches combining text and social context. Kaliyar et al. \cite{kaliyar2020fakebert} applied BERT to fake news detection but with limited interpretability analysis.
+
+\subsection{Transformer Models}
+
+Transformers \cite{vaswani2017attention} revolutionized NLP through self-attention mechanisms. BERT \cite{devlin2019bert} introduced bidirectional pre-training, achieving state-of-the-art results across numerous tasks. DistilBERT \cite{sanh2019distilbert} and RoBERTa \cite{liu2019roberta} offer optimized alternatives, with RoBERTa achieving superior performance through robust pre-training. Recent work has applied these models to misinformation detection with promising results \cite{kula2021d}.
+
+\subsection{Interpretability in NLP}
+
+Understanding model predictions is crucial for deployment in sensitive domains. Attention visualization \cite{clark2019does} provides insights into which tokens influence decisions. LIME \cite{ribeiro2016should} and SHAP \cite{lundberg2017unified} offer model-agnostic explanations. Our work integrates these techniques to provide transparent fake news detection.
+
+\subsection{Datasets}
+
+\textbf{LIAR} \cite{wang2017liar}: Contains 12,836 short statements from POLITIFACT.com with six-way labels, which we convert to binary (fake/real) classification.
+
+\textbf{FakeNewsNet} \cite{shu2018fakenewsnet}: Includes news articles from PolitiFact and GossipCop with social context information. We use the text content for our experiments.
+
+\subsection{Gap Analysis}
+
+While prior work has applied transformers to fake news detection, gaps remain:
+
+\begin{itemize}
+    \item Limited comprehensive evaluation across multiple datasets
+    \item Insufficient attention to interpretability and explainability
+    \item Lack of production-ready implementations with proper testing
+    \item Minimal analysis of error patterns and failure modes
+\end{itemize}
+
+Our work addresses these gaps through comprehensive evaluation, integrated interpretability, and complete open-source implementation.

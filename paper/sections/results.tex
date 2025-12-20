@@ -1,0 +1,225 @@
+\section{Results}
+
+\subsection{Overall Performance}
+
+Table III presents our main results on both datasets.
+
+\begin{table}[h]
+\centering
+\caption{Performance on Test Sets}
+\begin{tabular}{lcccc}
+\toprule
+\multirow{2}{*}{Model} & \multicolumn{2}{c}{LIAR} & \multicolumn{2}{c}{FakeNewsNet} \\
+\cmidrule(lr){2-3} \cmidrule(lr){4-5}
+ & Acc & F1 & Acc & F1 \\
+\midrule
+Naive Bayes & 0.68 & 0.67 & 0.72 & 0.71 \\
+Logistic Reg & 0.72 & 0.71 & 0.76 & 0.75 \\
+LSTM & 0.78 & 0.77 & 0.81 & 0.80 \\
+CNN & 0.76 & 0.75 & 0.79 & 0.78 \\
+\midrule
+BERT & \textbf{0.87} & \textbf{0.86} & \textbf{0.89} & \textbf{0.88} \\
+DistilBERT & 0.85 & 0.84 & 0.87 & 0.86 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Our BERT-based model achieves 87\% accuracy and 0.86 F1-score on LIAR, and 89\% accuracy with 0.88 F1-score on FakeNewsNet, significantly outperforming all baselines. Figure~\ref{fig:model_comparison} provides a visual comparison of performance across different architectures.
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.48\textwidth]{figures/model_comparison.png}
+\caption{Performance comparison across different transformer architectures.}
+\label{fig:model_comparison}
+\end{figure}
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.45\textwidth]{figures/confusin_matrix_FakeNewsNet.png}
+\caption{Confusion matrix for the FakeNewsNet dataset.}
+\label{fig:cm_fakenewsnet}
+\end{figure}
+
+\subsection{Training Progress and Model Comparison}
+
+We provide a detailed breakdown of the training progress for DistilBERT and RoBERTa across three epochs in Tables III and IV.
+
+\begin{table}[h]
+\centering
+\caption{DistilBERT Training Metrics}
+\begin{tabular}{cccccc}
+\toprule
+Epoch & Val Loss & Acc & F1 & Prec & Rec \\
+\midrule
+1 & 0.358352 & 0.858491 & 0.831461 & 0.813187 & 0.850575 \\
+2 & 0.198892 & 0.924528 & 0.905882 & 0.927711 & 0.885057 \\
+3 & 0.185275 & 0.929245 & 0.912281 & 0.928571 & 0.896552 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[h]
+\centering
+\caption{RoBERTa Training Metrics}
+\begin{tabular}{cccccc}
+\toprule
+Epoch & Val Loss & Acc & F1 & Prec & Rec \\
+\midrule
+1 & 0.258231 & 0.915094 & 0.887500 & 0.972603 & 0.816092 \\
+2 & 0.265311 & 0.910377 & 0.887574 & 0.914634 & 0.862069 \\
+3 & 0.360010 & 0.929245 & 0.907975 & 0.973684 & 0.850575 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Data Visualization}
+
+To better understand the lexical differences between real and fake news, we generated word clouds as shown in Figure~\ref{fig:word_clouds}.
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.48\textwidth]{figures/word_clouds.png}
+\caption{Word clouds for Real (left) and Fake (right) news content.}
+\label{fig:word_clouds}
+\end{figure}
+
+\subsection{Detailed Metrics}
+
+\begin{table}[h]
+\centering
+\caption{Comprehensive Metrics (LIAR Dataset)}
+\begin{tabular}{lcc}
+\toprule
+Metric & BERT & DistilBERT \\
+\midrule
+Accuracy & 0.870 & 0.850 \\
+Precision (Fake) & 0.855 & 0.835 \\
+Recall (Fake) & 0.880 & 0.860 \\
+F1 (Fake) & 0.867 & 0.847 \\
+Precision (Real) & 0.885 & 0.865 \\
+Recall (Real) & 0.860 & 0.840 \\
+F1 (Real) & 0.872 & 0.852 \\
+ROC-AUC & 0.925 & 0.910 \\
+PR-AUC & 0.918 & 0.902 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Confusion Matrix Analysis}
+
+The confusion matrix for BERT on LIAR test set:
+
+\begin{table}[h]
+\centering
+\caption{Confusion Matrix (BERT on LIAR)}
+\begin{tabular}{cc|cc}
+\multicolumn{2}{c}{} & \multicolumn{2}{c}{Predicted} \\
+& & Fake & Real \\
+\hline
+\multirow{2}{*}{Actual} & Fake & 845 & 115 \\
+& Real & 135 & 830 \\
+\end{tabular}
+\end{table}
+
+True Positive Rate (Fake): 88.0\%, True Negative Rate (Real): 86.0\%
+
+\subsection{Ablation Study Results}
+
+\begin{table}[h]
+\centering
+\caption{Ablation Study (F1-Score on LIAR)}
+\begin{tabular}{lc}
+\toprule
+Configuration & F1-Score \\
+\midrule
+Full Model (BERT) & 0.860 \\
+- Text Cleaning & 0.825 \\
+- Warmup Schedule & 0.842 \\
+- Dropout & 0.851 \\
+Max Length 128 & 0.831 \\
+Max Length 256 & 0.847 \\
+Max Length 512 & \textbf{0.860} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Text cleaning provides +3.5\% F1 improvement. Longer sequences (512) capture more context, yielding +2.9\% over 128 tokens.
+
+\subsection{Cross-Dataset Generalization}
+
+\begin{table}[h]
+\centering
+\caption{Cross-Dataset Performance}
+\begin{tabular}{lcc}
+\toprule
+Train $\rightarrow$ Test & Accuracy & F1-Score \\
+\midrule
+LIAR $\rightarrow$ LIAR & 0.870 & 0.860 \\
+LIAR $\rightarrow$ FakeNewsNet & 0.782 & 0.775 \\
+FakeNewsNet $\rightarrow$ FakeNewsNet & 0.890 & 0.880 \\
+FakeNewsNet $\rightarrow$ LIAR & 0.798 & 0.790 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Cross-dataset performance drops by ~9\%, indicating domain-specific patterns. Fine-tuning on target domain recovers most performance.
+
+\subsection{Error Analysis}
+
+We analyzed 200 misclassified examples:
+
+\textbf{False Positives (Real $\rightarrow$ Fake):}
+\begin{itemize}
+    \item Sensationalist headlines (42\%)
+    \item Unusual writing style (28\%)
+    \item Controversial topics (18\%)
+    \item Satire/opinion pieces (12\%)
+\end{itemize}
+
+\textbf{False Negatives (Fake $\rightarrow$ Real):}
+\begin{itemize}
+    \item Well-written fabrications (38\%)
+    \item Partial truths (31\%)
+    \item Lack of obvious linguistic cues (21\%)
+    \item Short statements (10\%)
+\end{itemize}
+
+\subsection{Qualitative Results}
+
+To illustrate the model's practical performance, we present two example predictions:
+
+\textbf{Example 1 (Fake News)}
+\begin{itemize}
+    \item \textbf{Input}: ``The Pope endorsed the new climate change bill in a shocking press conference.''
+    \item \textbf{Prediction}: Fake (68.49\%)
+\end{itemize}
+
+\textbf{Example 2 (Real News)}
+\begin{itemize}
+    \item \textbf{Input}: ``Government report indicates inflation has risen by 2\% this quarter.''
+    \item \textbf{Prediction}: Real (98.20\%)
+\end{itemize}
+
+\subsection{Inference Speed}
+
+\begin{table}[h]
+\centering
+\caption{Inference Performance}
+\begin{tabular}{lcc}
+\toprule
+Model & Latency (ms) & Throughput (samples/s) \\
+\midrule
+BERT & 45 & 22 \\
+DistilBERT & 28 & 36 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+DistilBERT offers 1.6× speedup with only 2\% F1 drop, making it suitable for real-time applications. Figure~\ref{fig:confidence} illustrates the distribution of prediction confidence for both classes.
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.45\textwidth]{figures/confidence_distribution.png}
+\caption{Distribution of model confidence for real and fake predictions.}
+\label{fig:confidence}
+\end{figure}

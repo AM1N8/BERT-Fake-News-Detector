@@ -1,0 +1,53 @@
+data:
+  dataset_name: "liar"  # Options: "liar", "fakenewsnet"
+  raw_dir: "./data/raw"
+  processed_dir: "./data/processed"
+  train_split: 0.7
+  val_split: 0.15
+  test_split: 0.15
+  max_length: 128
+  cache_dir: "./data/cache"
+  
+model:
+  name: "distilbert-base-uncased"  # Options: "bert-base-uncased", "distilbert-base-uncased"
+  num_labels: 2
+  dropout: 0.1
+  freeze_layers: 4
+  hidden_size: 768
+  
+training:
+  batch_size: 16
+  num_epochs: 5
+  learning_rate: 3e-5
+  weight_decay: 0.01
+  warmup_steps: 500
+  gradient_clip: 1.0
+  early_stopping_patience: 3
+  save_steps: 500
+  eval_steps: 500
+  logging_steps: 100
+  seed: 42
+  
+evaluation:
+  metrics: ["accuracy", "f1", "precision", "recall", "roc_auc", "pr_auc"]
+  batch_size: 64
+  
+visualization:
+  save_attention_maps: true
+  num_examples: 10
+  figure_dpi: 300
+  figure_format: "png"
+  
+paths:
+  data_dir: "./data"
+  model_dir: "./models"
+  results_dir: "./results"
+  logs_dir: "./logs"
+  figures_dir: "./results/figures"
+  metrics_dir: "./results/metrics"
+  predictions_dir: "./results/predictions"
+  
+inference:
+  device: "cuda"  # Options: "cuda", "cpu", "mps"
+  batch_size: 32
+  max_length: 512

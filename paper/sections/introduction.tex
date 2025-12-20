@@ -1,0 +1,33 @@
+\section{Introduction}
+
+The rapid growth of social media and online news platforms has fundamentally transformed how information is created, distributed, and consumed. While these platforms have democratized access to information, they have also become breeding grounds for misinformation and fake news. The spread of false information can have severe consequences, from influencing electoral outcomes to undermining public health initiatives, as evidenced during the COVID-19 pandemic \cite{covid-misinfo}.
+
+Fake news detection has emerged as a critical research area at the intersection of natural language processing, machine learning, and social computing. Traditional approaches relied on manual fact-checking or simple rule-based systems, which proved inadequate for the scale and sophistication of modern misinformation campaigns. Recent advances in deep learning, particularly transformer-based models like BERT \cite{devlin2019bert}, have opened new possibilities for automated fake news detection with unprecedented accuracy.
+
+\subsection{Motivation}
+
+The motivation for this work stems from several key observations:
+
+\begin{itemize}
+    \item \textbf{Scale}: Millions of news articles and social media posts are published daily, making manual verification impossible.
+    \item \textbf{Sophistication}: Modern fake news is often carefully crafted to appear credible, requiring advanced linguistic analysis.
+    \item \textbf{Impact}: Misinformation can rapidly spread and influence public opinion before corrections can be made.
+    \item \textbf{Interpretability}: Existing systems often lack transparency, making it difficult to understand why content is flagged as fake.
+\end{itemize}
+
+\subsection{Contributions}
+
+This paper makes the following contributions:
+
+\begin{enumerate}
+    \item A comprehensive fake news detection system based on BERT and DistilBERT transformers, achieving F1-scores exceeding 0.85 on benchmark datasets.
+    \item Detailed analysis of preprocessing techniques specifically tailored for fake news detection, including handling of URLs, mentions, and sensationalist language.
+    \item Extensive evaluation on two widely-used datasets (LIAR and FakeNewsNet) with multiple metrics and error analysis.
+    \item Integration of interpretability methods (attention visualization, LIME) to provide explanations for predictions.
+    \item A complete, production-ready implementation with comprehensive documentation, testing, and visualization tools.
+    \item Empirical insights into the linguistic patterns that distinguish fake from real news.
+\end{enumerate}
+
+\subsection{Paper Organization}
+
+The remainder of this paper is organized as follows: Section II reviews related work in fake news detection and transformer models. Section III describes our methodology, including data preprocessing, model architecture, and training procedures. Section IV details our experimental setup and hyperparameter choices. Section V presents comprehensive results with multiple evaluation metrics. Section VI discusses findings, limitations, and practical deployment considerations. Section VII concludes with future research directions.

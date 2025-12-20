@@ -1,0 +1,97 @@
+\section{Experiments}
+
+\subsection{Experimental Setup}
+
+\subsubsection{Hardware and Software}
+\begin{itemize}
+    \item \textbf{Hardware}: NVIDIA GPU (CUDA-enabled) with 16GB VRAM
+    \item \textbf{Framework}: PyTorch 2.0+, HuggingFace Transformers 4.30+
+    \item \textbf{Language}: Python 3.11
+\end{itemize}
+
+\subsubsection{Datasets}
+We evaluate on two benchmark datasets:
+
+\begin{table}[h]
+\centering
+\caption{Dataset Statistics}
+\begin{tabular}{lrrr}
+\toprule
+Dataset & Total & Fake & Real \\
+\midrule
+LIAR & 12,836 & 6,420 & 6,416 \\
+FakeNewsNet & 23,196 & 11,598 & 11,598 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Hyperparameter Selection}
+
+We conducted grid search over key hyperparameters:
+
+\begin{table}[h]
+\centering
+\caption{Hyperparameter Search Space}
+\begin{tabular}{ll}
+\toprule
+Parameter & Values Tested \\
+\midrule
+Learning Rate & \{2e-5, 3e-5, 5e-5\} \\
+Batch Size & \{16, 32\} \\
+Max Length & \{128, 256, 512\} \\
+Dropout & \{0.1, 0.2\} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Selected Configuration}: Learning rate $3 \times 10^{-5}$, batch size 32, max length 512, dropout 0.1
+
+\subsection{Baseline Comparisons}
+
+We compare against several baselines:
+
+\begin{itemize}
+    \item \textbf{Naive Bayes}: TF-IDF features with Multinomial NB
+    \item \textbf{Logistic Regression}: TF-IDF features with L2 regularization
+    \item \textbf{LSTM}: Bidirectional LSTM with GloVe embeddings
+    \item \textbf{CNN}: Convolutional neural network for text classification
+\end{itemize}
+
+\subsection{Ablation Studies}
+
+To understand component contributions, we conduct ablation studies:
+
+\begin{enumerate}
+    \item \textbf{Preprocessing Impact}: Compare with/without text cleaning
+    \item \textbf{Model Size}: BERT vs DistilBERT performance-efficiency tradeoff
+    \item \textbf{Fine-tuning Strategy}: Full fine-tuning vs frozen base layers
+    \item \textbf{Sequence Length}: Impact of max length (128, 256, 512)
+\end{enumerate}
+
+\subsection{Cross-Dataset Evaluation}
+
+To assess generalization, we perform cross-dataset evaluation:
+\begin{itemize}
+    \item Train on LIAR, test on FakeNewsNet
+    \item Train on FakeNewsNet, test on LIAR
+\end{itemize}
+
+This reveals how well models transfer across different news sources and writing styles.
+
+\subsection{Implementation Details}
+
+\subsubsection{Training}
+\begin{itemize}
+    \item Random seed: 42 (for reproducibility)
+    \item Mixed precision training (FP16) for efficiency
+    \item Gradient accumulation: 1 step
+    \item Warmup steps: 500
+    \item Learning rate scheduler: Linear with warmup
+\end{itemize}
+
+\subsubsection{Evaluation}
+\begin{itemize}
+    \item Metrics computed on held-out test set
+    \item Statistical significance tested with bootstrap (n=1000)
+    \item Confidence intervals reported at 95\% level
+\end{itemize}

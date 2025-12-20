@@ -1,0 +1,110 @@
+\section{Methodology}
+
+\subsection{Problem Formulation}
+
+We formulate fake news detection as a binary classification problem. Given a news article text $x$, we aim to predict a label $y \in \{0, 1\}$ where $y=0$ indicates fake news and $y=1$ indicates real news. Our model learns a function $f: X \rightarrow Y$ that maps text to labels.
+
+\subsection{Data Preprocessing}
+
+Effective preprocessing is crucial for transformer models. Our pipeline includes:
+
+\subsubsection{Text Cleaning}
+\begin{enumerate}
+    \item \textbf{Lowercasing}: Convert all text to lowercase for consistency
+    \item \textbf{URL Removal}: Remove URLs using regex pattern \texttt{http\textbackslash S+|www.\textbackslash S+}
+    \item \textbf{Mention/Hashtag Removal}: Remove social media artifacts (@mentions, \#hashtags)
+    \item \textbf{Special Character Handling}: Remove non-alphanumeric characters while preserving basic punctuation
+    \item \textbf{Whitespace Normalization}: Collapse multiple spaces to single space
+\end{enumerate}
+
+\subsubsection{Tokenization}
+We use WordPiece tokenization \cite{wu2016google} from the pre-trained BERT/DistilBERT tokenizers. Sequences are truncated or padded to maximum length $L=512$ tokens. Special tokens [CLS] and [SEP] are added for classification.
+
+\subsubsection{Data Splitting}
+Datasets are split into train (70\%), validation (15\%), and test (15\%) sets using stratified sampling to maintain label distribution.
+
+\subsection{Model Architecture}
+
+\subsubsection{Base Transformer}
+We employ two transformer variants:
+
+\textbf{BERT-base-uncased}: 12 layers, 768 hidden units, 12 attention heads, 110M parameters
+
+\textbf{DistilBERT-base-uncased}: 6 layers, 768 hidden units, 12 attention heads, 66M parameters
+
+\textbf{RoBERTa-base}: 12 layers, 768 hidden units, 12 attention heads, 125M parameters, optimized with larger batches and longer training on more data.
+
+\subsubsection{Classification Head}
+The [CLS] token representation $h_{[CLS]} \in \mathbb{R}^{768}$ is passed through:
+
+\begin{equation}
+z = \text{Dropout}(h_{[CLS]}, p=0.1)
+\end{equation}
+
+\begin{equation}
+\hat{y} = \text{softmax}(W z + b)
+\end{equation}
+
+where $W \in \mathbb{R}^{2 \times 768}$ and $b \in \mathbb{R}^{2}$ are learned parameters.
+
+\subsection{Training Procedure}
+
+\subsubsection{Loss Function}
+We use cross-entropy loss:
+
+\begin{equation}
+\mathcal{L} = -\frac{1}{N}\sum_{i=1}^{N} \sum_{c=1}^{2} y_{i,c} \log(\hat{y}_{i,c})
+\end{equation}
+
+\subsubsection{Optimization}
+\begin{itemize}
+    \item \textbf{Optimizer}: AdamW \cite{loshchilov2019decoupled} with weight decay $\lambda=0.01$
+    \item \textbf{Learning Rate}: $3 \times 10^{-5}$ with linear warmup (500 steps) and decay
+    \item \textbf{Batch Size}: 32 for training, 64 for evaluation
+    \item \textbf{Epochs}: Maximum 4 with early stopping (patience=3)
+    \item \textbf{Gradient Clipping}: Norm clipping at 1.0
+\end{itemize}
+
+\subsubsection{Regularization}
+\begin{itemize}
+    \item Dropout (p=0.1) in classification head
+    \item Weight decay in AdamW optimizer
+    \item Early stopping based on validation F1-score
+\end{itemize}
+
+\subsection{Evaluation Metrics}
+
+We employ comprehensive metrics:
+
+\begin{itemize}
+    \item \textbf{Accuracy}: Overall correctness
+    \item \textbf{Precision}: $P = \frac{TP}{TP + FP}$
+    \item \textbf{Recall}: $R = \frac{TP}{TP + FN}$
+    \item \textbf{F1-Score}: $F1 = 2 \times \frac{P \times R}{P + R}$
+    \item \textbf{ROC-AUC}: Area under ROC curve
+    \item \textbf{PR-AUC}: Area under precision-recall curve
+\end{itemize}
+
+Metrics are computed both macro-averaged (equal weight per class) and weighted (by class frequency).
+
+\subsection{Interpretability Methods}
+
+\subsubsection{Attention Visualization}
+We visualize attention weights from the final transformer layer to identify important tokens, as demonstrated in Figure~\ref{fig:attention}.
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.48\textwidth]{figures/attention_visualization.png}
+\caption{Attention weights visualization for a sample article.}
+\label{fig:attention}
+\end{figure}
+
+\subsubsection{LIME Explanations}
+Local Interpretable Model-agnostic Explanations \cite{ribeiro2016should} provide instance-level feature importance by perturbing input and observing prediction changes. Figure~\ref{fig:lime} shows a LIME explanation for a specific prediction.
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.48\textwidth]{figures/lime_explanation.png}
+\caption{LIME explanation showing feature contributions to the prediction.}
+\label{fig:lime}
+\end{figure}
