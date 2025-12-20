@@ -7,7 +7,7 @@ A production-ready fake news detection system using transformer models (BERT/Dis
 ![Transformers](https://img.shields.io/badge/🤗-Transformers-yellow.svg)
 ![License](https://img.shields.io/badge/license-MIT-green.svg)
 
-## 🎯 Features
+##  Features
 
 - **State-of-the-art Models**: BERT and DistilBERT-based architectures
 - **Comprehensive Pipeline**: End-to-end data preprocessing, training, and evaluation
@@ -18,7 +18,7 @@ A production-ready fake news detection system using transformer models (BERT/Dis
 - **Extensive Testing**: Comprehensive test suite with pytest
 - **Jupyter Notebooks**: Interactive exploration and analysis notebooks
 
-## 📊 Performance
+##  Performance
 
 | Metric | Score |
 |--------|-------|
@@ -28,7 +28,7 @@ A production-ready fake news detection system using transformer models (BERT/Dis
 | Recall | 0.86+ |
 | ROC-AUC | 0.90+ |
 
-## 🚀 Quick Start
+##  Quick Start
 
 ### Installation
 
@@ -168,7 +168,7 @@ evaluator.print_summary()
 evaluator.save_results('results/metrics')
 ```
 
-## 📁 Project Structure
+##  Project Structure
 
 ```
 fake-news-detector/
@@ -206,7 +206,7 @@ fake-news-detector/
 └── README.md            # This file
 ```
 
-## 🔧 Configuration
+##  Configuration
 
 Edit `config.yaml` to customize:
 
@@ -227,7 +227,7 @@ training:
   early_stopping_patience: 3
 ```
 
-## 📊 Visualization
+##  Visualization
 
 The project includes comprehensive visualization tools:
 
@@ -253,7 +253,7 @@ visualizer.generate_word_clouds(fake_texts, real_texts)
 visualizer.visualize_feature_importance_lime(text)
 ```
 
-## 🧪 Testing
+##  Testing
 
 Run the test suite:
 
@@ -268,7 +268,7 @@ pytest tests/ --cov=src --cov-report=html
 pytest tests/test_preprocessing.py -v
 ```
 
-## 📚 Jupyter Notebooks
+##  Jupyter Notebooks
 
 Explore the interactive notebooks:
 
@@ -282,7 +282,7 @@ jupyter notebook notebooks/
 4. **04_evaluation_analysis.ipynb**: Comprehensive evaluation
 5. **05_visualization_interpretability.ipynb**: Visualizations and explanations
 
-## 🎓 Research Paper
+##  Research Paper
 
 A comprehensive research paper is included in the `paper/` directory. Compile with:
 
@@ -294,7 +294,7 @@ pdflatex main.tex
 pdflatex main.tex
 ```
 
-## 🤝 Contributing
+##  Contributing
 
 Contributions are welcome! Please:
 
@@ -304,21 +304,21 @@ Contributions are welcome! Please:
 4. Push to the branch (`git push origin feature/amazing-feature`)
 5. Open a Pull Request
 
-## 📄 License
+##  License
 
 This project is licensed under the MIT License - see the LICENSE file for details.
 
-## 🙏 Acknowledgments
+##  Acknowledgments
 
 - **Datasets**: LIAR dataset (Wang, 2017), FakeNewsNet (Shu et al., 2018)
 - **Models**: BERT (Devlin et al., 2019), DistilBERT (Sanh et al., 2019)
 - **Frameworks**: PyTorch, HuggingFace Transformers
 
-## 📧 Contact
+##  Contact
 
 For questions or feedback, please open an issue or contact [your.email@example.com](mailto:your.email@example.com).
 
-## 📖 Citation
+##  Citation
 
 If you use this code in your research, please cite:
 
@@ -332,7 +332,7 @@ If you use this code in your research, please cite:
 }
 ```
 
-## 🔗 References
+##  References
 
 1. Devlin, J., et al. (2019). BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding.
 2. Sanh, V., et al. (2019). DistilBERT, a distilled version of BERT: smaller, faster, cheaper and lighter.
@@ -342,3 +342,4 @@ If you use this code in your research, please cite:
 ---
 
 **Built with ❤️ using PyTorch and Transformers**
+
