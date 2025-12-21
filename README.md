@@ -316,7 +316,7 @@ This project is licensed under the MIT License - see the LICENSE file for detail
 
 ##  Contact
 
-For questions or feedback, please open an issue or contact [your.email@example.com](mailto:mohamedaminedarraj@gmail.com).
+For questions or feedback, please open an issue or contact [mohamedaminedarraj@gmail.com](mailto:mohamedaminedarraj@gmail.com).
 
 ##  Citation
 
@@ -342,5 +342,6 @@ If you use this code in your research, please cite:
 ---
 
 **Built with ❤️ using PyTorch and Transformers**
+
 
 
