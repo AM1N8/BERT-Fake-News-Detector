@@ -34,7 +34,7 @@ A production-ready fake news detection system using transformer models (BERT/Dis
 
 ```bash
 # Clone the repository
-git clone https://github.com/yourusername/bert-fake-news-detector.git
+git clone https://github.com/AM1N8/bert-fake-news-detector.git
 cd bert-fake-news-detector
 
 # Create virtual environment
